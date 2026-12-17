@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>現論会NAVI 操作ガイド（画面で学ぶ）</title>
+<meta name="claude:search" content="現論会NAVIの操作を、実際の画面の構成と色をもとにした簡略再現と手順リストで学ぶインタラクティブなガイド。コーチの初回ログイン、授業後のレポート作成、管理者の新規入会登録の3ルートを、タブ切り替え・ハイライト・前後ボタン・自動再生（1倍／2倍）で確認できる。白地に深い青の配色で、スマホでも読める操作チュートリアル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--brand:#00486b;--accent:#00a0e9;--bg:#fafafc;--card:#fff;--ink:#17252e;--sub:#4f6470;--line:#d8e1e6;--soft:#eaf7fd;--orange:#f08a3c;--warn:#fff7ed;--warn-ink:#9a3412}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--brand)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#fff;border-bottom:1px solid var(--line);padding:22px 0 0}
+header h1{font-size:clamp(24px,4.4vw,34px);line-height:1.2;margin:0 0 6px;font-weight:700;color:var(--ink)}
+header p{margin:0;color:var(--sub);font-size:15px}
+.note{display:inline-block;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px}
+.tabs{display:flex;gap:6px;margin-top:18px;overflow-x:auto}
+.tabs button{flex:none;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--sub);padding:12px 16px;border-radius:8px 8px 0 0;font-weight:700;font-size:15px;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--soft);color:var(--brand);border-bottom-color:var(--accent)}
+.tabs small{display:block;font-weight:400;font-size:12.5px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>現論会NAVI 操作ガイド</h1>
+    <p>操作の流れを、画面の動きと手順で確認できます。</p>
+    <span class="note">実際のNAVI（2026年12月時点）の画面構成と色をもとにした簡略再現です。人名・メールアドレスなどのデータはすべて架空です。このページの操作で何かが送信・登録されることはありません。</span>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+
+<style>
+main{padding:18px 0 28px}
+.intro{margin:0 0 14px;color:var(--sub);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,72,107,.08)}
+.mock{position:relative;background:#eef2f5;padding:12px;min-height:420px}
+.mock .tag{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.app{display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:380px}
+.app.solo{display:block;background:#fff}
+@media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.nav{display:none}}
+.nav{background:#fff;border-right:1px solid var(--line);padding:10px 6px;font-size:12.5px;color:var(--brand)}
+.nav .g{font-size:11px;color:var(--sub);margin:8px 6px 2px}
+.nav div.i{padding:5px 8px;border-left:4px solid transparent;border-radius:6px;color:var(--ink)}
+.nav div.i.on{background:var(--soft);border-left-color:var(--accent)}
+.pane{padding:12px 14px;display:grid;gap:10px;align-content:start;font-size:14px}
+.crumb{font-size:11.5px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px}
+.ttl{font-size:20px;font-weight:700;line-height:1.3;margin:0}
+.ttl::after{content:"";display:block;margin-top:5px;width:46px;height:3px;background:linear-gradient(90deg,var(--accent) 0 64%,transparent 64% 72%,var(--orange) 72%)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,72,107,.08)}
+.card h4{margin:0 0 6px;font-size:14.5px;color:var(--brand)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:12px;color:var(--sub);display:block}
+.field{border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff}
+.btn{display:inline-block;border-radius:6px;padding:8px 13px;font-weight:700;font-size:13.5px;background:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:#3e4e58;border:1px solid #b9c6cd;font-weight:500}
+.pill{font-size:11.5px;border-radius:99px;padding:1px 8px;background:var(--soft);color:var(--brand)}
+.band{display:flex;gap:4px;flex-wrap:wrap}
+.band span{font-size:11.5px;padding:3px 8px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.band span.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hl{position:relative;z-index:1;outline:3px solid var(--accent);outline-offset:3px;border-radius:8px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,160,233,.5)}50%{box-shadow:0 0 0 9px rgba(0,160,233,0)}}
+.callout{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:7px 10px;font-size:13px}
+.tour{position:absolute;right:22px;top:70px;max-width:250px;background:var(--brand);color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,72,107,.25);z-index:2}
+.tour .btn{background:#fff;color:var(--brand);margin-top:6px}
+.cap{padding:14px 16px;border-top:1px solid var(--line)}
+.cap h2{margin:0 0 4px;font-size:clamp(19px,2.6vw,23px);line-height:1.3;color:var(--ink)}
+.cap p{margin:0;font-size:15.5px}
+.cap .count{color:var(--brand);font-weight:700;font-size:13.5px}
+.track{height:5px;background:var(--line)}
+.track i{display:block;height:100%;width:0;background:var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px;align-items:center}
+.ctrl button{min-height:44px;min-width:44px;border-radius:6px;border:1px solid #b9c6cd;background:#fff;color:#3e4e58;padding:8px 14px;font-weight:500}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.ctrl #play{background:var(--brand);color:#fff;border-color:var(--brand);min-width:116px;font-weight:700}
+.speed{display:flex;border:1px solid #b9c6cd;border-radius:6px;overflow:hidden;margin-left:auto}
+.speed button{border:0;border-radius:0;min-width:52px}
+.speed button[aria-pressed=true]{background:var(--soft);color:var(--brand);font-weight:700}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,72,107,.08)}
+.steps h3{margin:0 0 8px;font-size:17px;color:var(--brand)}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li button{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;border:0;border-left:4px solid transparent;background:transparent;color:var(--ink);border-radius:6px;padding:10px;min-height:44px}
+.steps li button .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#eef2f5}
+.steps li button[aria-current=step]{background:var(--soft);border-left-color:var(--accent)}
+.steps li button[aria-current=step] .n,.steps li button.done .n{background:var(--brand);color:#fff}
+.steps li b{display:block;font-size:15px}
+.steps li span.d{font-size:13.5px;color:var(--sub)}
+.points{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14.5px}
+.points h4{margin:0 0 6px;font-size:15px;color:var(--brand)}
+.points ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+</style>
+<main class="wrap">
+  <p class="intro" id="intro"></p>
+  <div class="grid">
+    <section class="stage" aria-label="画面イメージ">
+      <div class="mock" id="mock" aria-live="polite"></div>
+      <div class="track"><i id="bar"></i></div>
+      <div class="cap"><div class="count" id="count"></div><h2 id="ctitle"></h2><p id="ctext"></p></div>
+      <div class="ctrl">
+        <button id="prev" aria-label="前の手順へ">◀ 前へ</button>
+        <button id="play">▶ 再生</button>
+        <button id="next" aria-label="次の手順へ">次へ ▶</button>
+        <div class="speed" role="group" aria-label="再生速度">
+          <button id="s1" aria-pressed="true">1×</button><button id="s2" aria-pressed="false">2×</button>
+        </div>
+      </div>
+    </section>
+    <aside class="steps">
+      <h3>手順（選ぶとその画面へ）</h3>
+      <ol id="list"></ol>
+      <div class="points" id="points"></div>
+    </aside>
+  </div>
+</main>
+
+<style>
+footer{background:#fff;color:var(--sub);border-top:1px solid var(--line);padding:20px 0 26px;font-size:14px}
+footer p{margin:4px 0}
+</style>
+<footer>
+  <div class="wrap">
+    <p>詳しい操作は公式ガイドへ：<a href="https://navi.genronkai.com/coach/guide" target="_blank" rel="noopener">NAVI公式ガイド（navi.genronkai.com/coach/guide）</a></p>
+    <p>このページは本人レビュー用の学習用の再現です。人名・校舎内のデータ・メールアドレスはすべて架空のサンプルです。</p>
+  </div>
+</footer>
+
+<script>
+{
+const MENU=[['今日',['ホーム','コーチングテーブル','振替の申請']],['生徒',['担当の生徒','見込み顧客','入会の手続き','面談']],['コーチ',['スタッフ','シフトの申請','研修']]];
+function nav(on){return `<div class="nav">${MENU.map(([g,items])=>`<div class="g">${g}</div>${items.map(i=>`<div class="i${i===on?' on':''}${i===on&&HL_NAV?' hl':''}">${i}</div>`).join('')}`).join('')}</div>`}
+let HL_NAV=false;
+function app(on,title,inner,hlNav){HL_NAV=!!hlNav;return `<div class="app">${nav(on)}<div class="pane"><div class="crumb"><span>見本校 ・ ${on==='ホーム'&&title.includes('コーチ')?'コーチページ':'マネージャーページ'}</span><span class="av">見</span></div><h3 class="ttl">${title}</h3>${inner}</div></div><span class="tag">簡略再現・架空データ</span>`}
+function solo(inner){return `<div class="app solo"><div class="pane">${inner}</div></div><span class="tag">簡略再現・架空データ</span>`}
+
+const R={
+coach:{tab:'① コーチ初回',sub:'招待メール→ログイン→ツアー',
+ intro:'はじめてNAVIを使うコーチ向けの流れです。マネージャーからの招待メールで始めて、ログインしたあと、ホームで今日のコマの場所をつかみます。',
+ points:['招待はマネージャーが「スタッフ」から送ります。メールが見つからないときは迷惑メールも確認します。','ログインできない場合は、何度も試さず教室長に連絡します。','研修はメニューの「研修」から進めます。'],
+ steps:[
+ {t:'招待メールを開く',d:'届いた招待メールから初回ログインへ。',
+  x:'マネージャーが「スタッフ」→「招待する」で招待すると、招待のメールが届きます。メールの案内から初回ログインに進みます。',
+  m:()=>solo(`<span class="lbl">受信トレイ（イメージ）</span><div class="card"><span class="lbl">差出人：現論会NAVI</span><b>現論会NAVIへの招待</b><br><span style="font-size:13px">見本 太郎 さん、コーチとして招待されました。下のボタンから初回ログインしてください。</span></div><div><span class="btn hl">NAVIにログインする</span></div>`)},
+ {t:'ログインする',d:'メールアドレスとパスワードで入る。',
+  x:'ログイン画面でメールアドレスとパスワードを入れ、「ログイン」を押します。ログインできない場合は、教室長に連絡してください。',
+  m:()=>solo(`<div style="max-width:320px;margin:10px auto;display:grid;gap:10px"><div style="text-align:center"><b style="font-size:20px;color:var(--brand)">現論会NAVI</b></div><label><span class="lbl">メールアドレス</span><div class="field">coach.sample@example.com</div></label><label><span class="lbl">パスワード</span><div class="field">••••••••</div></label><div class="btn hl" style="text-align:center">ログイン</div><div style="font-size:12.5px;text-align:center;color:var(--brand)">パスワードを忘れた</div><div class="callout">ログインできない場合は、教室長へ連絡してください。</div></div>`)},
+ {t:'ツアーでホームを知る',d:'ホームと右上のメニューの場所を確認。',
+  x:'初回はツアーでホームの見方を確認します。今日のコマは「本日のコーチングセッション」に並び、ほかの仕事は右上のメニューから開きます。',
+  m:()=>app('ホーム','おつかれさまです、見本コーチ',`<div class="card hl"><h4>本日のコーチングセッション</h4><div class="row"><span>19:00 ／ 机 2</span><span class="pill">生徒 2 名</span></div></div><div class="card"><h4>コーチの研修</h4><span style="font-size:13px">座学 3 / 8 本 視聴済み（サンプル）</span></div><div class="tour">ここに今日のコマが並びます。<br><span class="btn">次へ</span></div>`)}
+ ]},
+lesson:{tab:'② 授業後',sub:'コマ→レポート下書き→確認',
+ intro:'授業（コーチングセッション）が終わったあとの流れです。対象のコマを開き、録音から作ったレポートの下書きを直して、宛先・本文・添付を確かめます。',
+ points:['録音は任意です。生徒・保護者の同意が取れたときだけ使います。録音しないときは「録音せずに始める」を選びます。','校舎ごとの案内が出るまでは、指導報告・保護者連絡はComiruで行います。','送る前に、宛先・本文・添付の3点を必ず確認します。'],
+ steps:[
+ {t:'ホームで対象のコマを開く',d:'「本日のコーチングセッション」から選ぶ。',
+  x:'ホームの「本日のコーチングセッション」に今日のコマが並びます。報告する授業のコマを選びます。',
+  m:()=>app('ホーム','おつかれさまです、見本コーチ',`<div class="card"><h4>本日のコーチングセッション</h4><div style="display:grid;gap:6px"><div class="row"><span>17:00 ／ 生徒 見本A</span><span class="pill">終了</span></div><div class="row hl" style="padding:4px"><span>19:00 ／ 生徒 見本B</span><span class="pill">レポート未送信</span><span class="btn ghost">見る</span></div></div></div>`)},
+ {t:'録音は同意があるときだけ',d:'始めるときに録音するかを選ぶ。',
+  x:'コーチングを始める入口で、録音するかを選びます。録音は任意で、同意が取れたときだけ「録音を始める」を使います。',
+  m:()=>app('コーチングテーブル','コーチングを始める',`<div class="card"><span class="lbl">19:00 ／ 生徒 見本B（サンプル）</span><div class="row" style="margin-top:6px"><span class="btn ghost">録音を始めて、コーチングを始める</span><span class="btn hl">録音せずに始める</span></div></div><div class="callout">録音は、生徒・保護者の同意が取れたときだけ使います。</div>`)},
+ {t:'レポートの下書きを作る',d:'最後の「レポート」の場面で下書き。',
+  x:'セッションの最後の「レポート」の場面で「下書きを作る」を押します。できた下書きを読み、授業の実際に合わせて直します。',
+  m:()=>app('コーチングテーブル','コーチングセッション',`<div class="band"><span>はじめ</span><span>振り返り</span><span>演習</span><span class="on">レポート</span></div><div class="card"><span class="lbl">今週のレポート（サンプル）</span><div class="field" style="min-height:70px;font-size:13px">今週は二次関数の最大・最小に取り組みました。場合分けの考え方が身についてきています。…（サンプル文）</div><div class="row" style="margin-top:8px"><span class="btn ghost">録音を止める</span><span class="btn hl">下書きを作る</span></div></div>`)},
+ {t:'宛先・本文・添付を確認',d:'送る前に3点をチェック。',
+  x:'宛先・本文・添付を確認します。校舎別の案内があるまでは、指導報告・保護者連絡はComiruで行います。このデモでは何も送られません。',
+  m:()=>app('コーチングテーブル','レポートを送る前に',`<div class="card hl"><span class="lbl">宛先</span>見本B さん 保護者（parent.sample@example.com）</div><div class="card hl"><span class="lbl">本文</span>今週は二次関数の…（サンプル）</div><div class="card hl"><span class="lbl">添付</span>演習プリント_サンプル.pdf</div><div class="callout">校舎別の案内までは、指導報告・保護者連絡はComiruで行います。</div>`)}
+ ]},
+admin:{tab:'③ 管理者 新規入会',sub:'面談後の配信→入会登録',
+ intro:'マネージャー向け、無料受験相談のあとの新規入会登録の流れです。対象の3校は12/21から、新規入会のみNAVIに切り替わります。',
+ points:['対象の3校は12/21から、新規入会のみNAVIに切り替わります。','途中の手続きは、メニューの「入会の手続き」から生徒の行を開いて続けます。','本番では「入会にする」を押すと在籍になり（取り消せません）、保護者と生徒にメールが届きます。このデモでは何も送られません。'],
+ steps:[
+ {t:'「面談後の配信」から進む',d:'「入会登録へ進む」を押す。',
+  x:'相談で入会が決まると「面談後の配信」が出ます。ここの「入会登録へ進む」から登録を始めます。',
+  m:()=>app('面談','面談後の配信',`<div class="card"><span class="lbl">無料受験相談 12/16（サンプル）</span>見本 花子 さん（高2） <span class="pill">入会手続中</span><div class="row" style="margin-top:8px"><span class="btn hl">入会登録へ進む</span></div></div>`)},
+ {t:'進行中は「入会の手続き」から',d:'メニュー→入会の手続き→生徒の行。',
+  x:'すでに始めた手続きは、左のメニューの「入会の手続き」を開き、生徒の行から続けます。',
+  m:()=>app('入会の手続き','入会の手続き',`<div class="card"><div class="row"><span>見本 一郎 さん（高1）</span><span class="pill">ステップ 1</span></div></div><div class="card"><div class="row"><span>見本 次郎 さん（中3）</span><span class="pill">ステップ 4</span></div></div>`,true)},
+ {t:'校舎・コース・日付・メールを確認',d:'ステップ 1「生徒を登録する」で確認。',
+  x:'ステップ 1「生徒を登録する」で、校舎・コース・入会日・保護者のメールアドレスを確認します。違っていればここで直します。',
+  m:()=>app('入会の手続き','入会の手続き',`<div class="band"><span class="on">1 生徒を登録する</span><span>2 ログイン</span><span>3 アプリ</span><span>4 コマ</span><span>5 進み具合</span></div><div class="card hl" style="display:grid;gap:6px"><div><span class="lbl">校舎</span>見本校</div><div><span class="lbl">コース</span>個別コーチング（サンプル）</div><div><span class="lbl">入会日</span>2027/01/07（サンプル）</div><div><span class="lbl">保護者のメール</span>parent.sample@example.com</div></div>`)},
+ {t:'「入会にする」（デモは送信なし）',d:'本番は確定後にメールが届く。',
+  x:'本番では「入会にする」を押すと在籍になり、取り消せません。保護者と生徒にパスワード設定のお願いのメールが届きます。このデモでは何も送られません。',
+  m:()=>app('入会の手続き','入会の手続き',`<div class="card">内容を確かめたら、入会にします。在籍になり、取り消せません（本番）。<div class="row" style="margin-top:8px"><span class="btn hl">入会にする</span><span class="btn ghost">戻る</span></div></div><div class="callout">デモのため、メールは送信されません。</div>`)}
+ ]}
+};
+
+const $=i=>document.getElementById(i), keys=Object.keys(R);
+let route=keys.includes(location.hash.slice(1))?location.hash.slice(1):'coach', idx=0, playing=false, speed=1, timer=null, t0=0;
+const DUR=4200;
+
+$('tabs').innerHTML=keys.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}">${R[k].tab}<small>${R[k].sub}</small></button>`).join('');
+
+function render(){
+  const r=R[route], s=r.steps[idx], n=r.steps.length;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===route));
+  $('intro').textContent=r.intro;
+  $('mock').innerHTML=s.m();
+  $('count').textContent=`手順 ${idx+1} / ${n}`;
+  $('ctitle').textContent=s.t; $('ctext').textContent=s.x;
+  $('list').innerHTML=r.steps.map((x,i)=>`<li><button data-i="${i}" class="${i<idx?'done':''}" ${i===idx?'aria-current="step"':''}><span class="n">${i+1}</span><span><b>${x.t}</b><span class="d">${x.d}</span></span></button></li>`).join('');
+  $('points').innerHTML=`<h4>おさえどころ</h4><ul>${r.points.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+  $('prev').disabled=idx===0; $('next').disabled=idx===n-1;
+  $('play').textContent=playing?'❚❚ 一時停止':(idx===n-1?'↺ 最初から再生':'▶ 再生');
+  $('s1').setAttribute('aria-pressed',speed===1); $('s2').setAttribute('aria-pressed',speed===2);
+  if(!playing) $('bar').style.width=((idx+1)/n*100)+'%';
+  try{window.claude?.hot?.snapshot(()=>({route,idx,speed}))}catch(e){}
+}
+function stop(){playing=false;cancelAnimationFrame(timer);render()}
+function tick(now){
+  if(!playing)return;
+  const n=R[route].steps.length, d=DUR/speed, p=Math.min((now-t0)/d,1);
+  $('bar').style.width=((idx+p)/n*100)+'%';
+  if(p>=1){
+    if(idx<n-1){idx++;t0=now;render()}
+    else{stop();return}
+  }
+  timer=requestAnimationFrame(tick);
+}
+function play(){
+  const n=R[route].steps.length;
+  if(idx===n-1)idx=0;
+  playing=true;t0=performance.now();render();timer=requestAnimationFrame(tick);
+}
+function go(i){idx=Math.max(0,Math.min(i,R[route].steps.length-1));t0=performance.now();render()}
+function setRoute(k){route=k;idx=0;playing=false;cancelAnimationFrame(timer);if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);render()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRoute(b.dataset.k)});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=keys.indexOf(route),j=(i+(e.key==='ArrowRight'?1:keys.length-1))%keys.length;setRoute(keys[j]);$('tab-'+keys[j]).focus();e.preventDefault()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('prev').onclick=()=>go(idx-1);
+$('next').onclick=()=>go(idx+1);
+$('play').onclick=()=>playing?stop():play();
+$('s1').onclick=()=>{speed=1;t0=performance.now();render()};
+$('s2').onclick=()=>{speed=2;t0=performance.now();render()};
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(keys.includes(k)&&k!==route)setRoute(k)});
+addEventListener('keydown',e=>{if(e.target.closest('#tabs'))return;if(e.key==='ArrowRight')go(idx+1);else if(e.key==='ArrowLeft')go(idx-1)});
+
+const start=d=>{if(d&&R[d.route]){route=d.route;idx=Math.min(d.idx|0,R[d.route].steps.length-1);speed=d.speed===2?2:1}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
